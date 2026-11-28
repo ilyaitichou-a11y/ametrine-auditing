@@ -1,0 +1,139 @@
+@import 'tailwindcss';
+
+/* Self-hosted fonts (open licence, SIL OFL). Latin subset covers Finnish letters such as ä and ö. */
+@import '@fontsource/cormorant-garamond/latin-600.css';
+@import '@fontsource/source-sans-3/latin-400.css';
+@import '@fontsource/source-sans-3/latin-600.css';
+
+/* ---------- Brand tokens ----------
+   Purple, amethyst and gold values were sampled from public/ametrine-logo.png
+   (dominant colour clusters in the gem and the wordmark). Neutrals below are
+   derived by mixing those sampled colours with white, not picked by eye. */
+@theme {
+  --color-ink: #230833; /* wordmark text */
+  --color-purple-deep: #3c124f; /* darkest gem facets */
+  --color-amethyst: #7c4390; /* mid gem facets */
+  --color-amethyst-soft: #c08dcd; /* light gem facets */
+  --color-gold: #c38342; /* gold facets (decorative on light backgrounds) */
+  --color-gold-soft: #f1c687; /* light gold facets (text on deep purple) */
+
+  --color-paper: color-mix(in srgb, var(--color-amethyst) 5%, white);
+  --color-surface: white;
+  --color-muted: color-mix(in srgb, var(--color-ink) 78%, white);
+  --color-line: color-mix(in srgb, var(--color-amethyst) 25%, white);
+
+  /* Cormorant Garamond (headings) and Source Sans 3 (body); fallbacks apply if a font fails to load. */
+  --font-heading: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-body: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 3px solid var(--color-amethyst);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.on-deep :focus-visible {
+  outline-color: var(--color-gold-soft);
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 50;
+  background: var(--color-purple-deep);
+  color: white;
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+.sr-only-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Visible marker for open TODOs; easy to find and to delete later */
+mark.todo {
+  background: var(--color-gold-soft);
+  color: var(--color-ink);
+  padding: 0.05em 0.35em;
+  border-radius: 3px;
+  font-size: 0.92em;
+}
+
+/* Temporary static stand-in for the hero gem (replaced in Milestone 2) */
+.hero-gem {
+  position: relative;
+  width: 13rem;
+  height: 22rem;
+  margin-inline: auto;
+}
+.hero-gem::before,
+.hero-gem::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+}
+.hero-gem::before {
+  top: 0;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: linear-gradient(90deg, var(--color-purple-deep) 50%, var(--color-amethyst) 50%);
+}
+.hero-gem::after {
+  bottom: 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: linear-gradient(90deg, var(--color-gold) 50%, var(--color-gold-soft) 50%);
+}
+.hero-gem-waist {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  top: 50%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-gold-soft) 25%, white 50%, var(--color-gold-soft) 75%, transparent);
+}
